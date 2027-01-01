@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>IHWANxySHOP — Game Account Marketplace</title>
+<style>
+    /* ===== IHWANxySTORE PROFILE ===== */
+.profileScreen{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:rgba(3,7,17,.94);
+  backdrop-filter:blur(12px);
+  overflow-y:auto;
+}
+.profileScreen.show{
+  display:flex;
+}
+.profileBox{
+  position:relative;
+  width:100%;
+  max-width:460px;
+  margin:auto;
+  overflow:hidden;
+  border:1px solid #315b86;
+  border-radius:20px;
+  background:linear-gradient(160deg,#14243b,#080f1d 75%);
+  box-shadow:0 0 22px #168bff35,0 0 55px #e3294b18;
+  animation:profileGlow 4s ease-in-out infinite;
+}
+@keyframes profileGlow{
+  0%,100%{box-shadow:0 0 18px #168bff30,0 0 38px #e3294b12}
+  50%{box-shadow:0 0 30px #168bff70,0 0 55px #e3294b35}
+}
+.profileBox:after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:65%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#70dcff,white,transparent);
+  box-shadow:0 0 12px #62d9ff;
+  animation:profileShine 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes profileShine{
+  0%{left:-100%}
+  55%,100%{left:130%}
+}
+.profileBanner{
+  height:190px;
+  background:
+    linear-gradient(to bottom,transparent 55%,#101b2b 100%),
+    url("./profile-banner.jpg") center 28%/cover no-repeat;
+  border-bottom:1px solid #ffffff20;
+}
+.profileClose{
+  position:absolute;
+  top:13px;
+  right:13px;
+  z-index:2;
+  width:36px;
+  height:36px;
+  border:1px solid #ffffff35;
+  border-radius:10px;
+  color:white;
+  background:#07101dcc;
+  font-size:18px;
+  cursor:pointer;
+}
+.profileContent{
+  position:relative;
+  padding:22px;
+  color:#edf5ff;
+}
+.profileEyebrow{
+  color:#62d9ff;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+}
+.profileHeading{
+  margin:8px 0 13px;
+  color:white;
+  font-size:23px;
+  font-weight:950;
+  letter-spacing:.5px;
+}
+.profileDescription{
+  color:#b4c2d6;
+  font-size:13px;
+  line-height:1.8;
+}
+.profileGames{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:17px 0;
+}
+.profileGame{
+  padding:8px 11px;
+  border:1px solid #3976a455;
+  border-radius:8px;
+  background:#142d48;
+  color:#bceaff;
+  font-size:10px;
+  font-weight:800;
+}
+.profileInfo{
+  margin-top:18px;
+  padding:15px;
+  border:1px solid #ffffff18;
+  border-radius:12px;
+  background:#ffffff08;
+}
+.profileInfo strong{
+  display:block;
+  margin-bottom:7px;
+  color:#62d9ff;
+  font-size:12px;
+  letter-spacing:1px;
+}
+.profileInfo p{
+  margin:0;
+  color:#aebed2;
+  font-size:12px;
+  line-height:1.8;
+}
+.profileTagline{
+  margin-top:20px;
+  color:#ffc66d;
+  text-align:center;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.profileFooter{
+  margin-top:9px;
+  color:#71839d;
+  text-align:center;
+  font-size:9px;
+  letter-spacing:1px;
+}
+@media(max-width:380px){
+  .profileContent{padding:18px}
+  .profileBanner{height:165px}
+  .profileHeading{font-size:20px}
+}
+:root{--bg:#080c16;--panel:#101827;--panel2:#151f31;--line:#26354d;--muted:#91a0b8;--text:#f2f6ff;--red:#ff3d55;--cyan:#62d9ff;--gold:#ffc66d;--ocean:#167bba;--deep:#092b48}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b2b4c 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.topline{height:3px;background:linear-gradient(90deg,#ff3151,#a34dff,#37c9ff)}
+header{position:sticky;top:0;z-index:20;background:rgba(8,12,22,.88);backdrop-filter:blur(18px);border-bottom:1px solid #263249}
+.nav{max-width:1180px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;min-width:max-content;font-weight:950;letter-spacing:-.7px;font-size:19px}.brandmark{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,#ff3654,#8a2fff);box-shadow:0 5px 24px #ff315544;font-size:16px}.brand span:last-child{color:#ff5268}
+.brandmark{
+  position:relative!important;
+  overflow:hidden!important;
+  flex:0 0 35px!important;
+  z-index:2;
+}
+
+.brandmark img{
+  position:static!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  pointer-events:none!important;
+}
+.navlinks{display:flex;gap:22px;margin-left:12px}.navlinks a{color:#aab6c9;text-decoration:none;font-size:13px;font-weight:750}.navlinks a:hover{color:white}
+.search{margin-left:auto;position:relative;max-width:270px;width:100%}.search input{width:100%;border:1px solid #293750;background:#111b2a;color:white;border-radius:10px;padding:10px 13px 10px 35px;outline:none}.search input:focus{border-color:#637fa8}.search:before{content:"⌕";position:absolute;left:12px;top:5px;color:#9eacc2;font-size:22px}
+.menuBtn{display:none;background:#172235;border:1px solid #2c3b53;color:white;border-radius:9px;padding:8px 11px}
+main{max-width:1180px;margin:auto;padding:24px 20px 60px}
+.hero{min-height:345px;position:relative;overflow:hidden;border:1px solid #34425b;border-radius:19px;background:linear-gradient(90deg,rgba(8,13,24,.92),rgba(8,13,24,.35)),url('./banner.jpg') center/cover no-repeat;box-shadow:0 20px 60px #0006;display:flex;align-items:center}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c1423 0%,rgba(12,20,35,.92) 42%,rgba(12,20,35,.15) 100%),radial-gradient(circle at 78% 40%,#d63e6740,transparent 35%)}
+.heroart{position:absolute;right:0;top:0;height:100%;width:53%;background:radial-gradient(ellipse at 55% 45%,#8d3eab 0,transparent 48%),linear-gradient(135deg,transparent,#263a62);opacity:.8}
+.heroVideo{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:0;
+}
+.heroart:after{content:"IX";position:absolute;right:9%;top:2%;font-size:clamp(130px,25vw,270px);font-weight:1000;letter-spacing:-20px;color:#ffffff0b;text-shadow:0 0 55px #8b4cff55}
+.heroContent{position:relative;z-index:1;padding:42px 48px;max-width:650px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ff8b9a;background:#ff3d5518;border:1px solid #ff526044;padding:6px 10px;border-radius:6px;font-size:10px;letter-spacing:1.5px;font-weight:900}
+.dot{width:6px;height:6px;border-radius:50%;background:#ff5268;box-shadow:0 0 10px #ff5268}
+h1{font-size:clamp(34px,6vw,62px);line-height:.98;letter-spacing:-2.8px;margin:20px 0 13px;font-weight:1000}h1 em{font-style:normal;color:#ff4b63}
+.hero p{color:#b2bfd2;line-height:1.7;max-width:440px;font-size:14px;margin:0 0 23px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:12px 17px;font-size:12px;font-weight:900;letter-spacing:.3px}.primary{color:white;background:linear-gradient(135deg,#ff4058,#d9274a);box-shadow:0 8px 25px #f42d4c3b}.secondary{color:#d8e4f6;background:#ffffff0c;border:1px solid #ffffff24}.btn:active{transform:translateY(1px)}
+.heroFoot{display:flex;gap:18px;margin-top:27px;color:#8292aa;font-size:10px;font-weight:750;letter-spacing:.5px}.heroFoot b{color:#e8efff}
+.promo{margin:17px 0 34px;border-radius:13px;border:1px solid #39415d;background:linear-gradient(100deg,#20172d,#19223a 60%,#142b38);padding:16px 20px;display:flex;align-items:center;gap:15px;position:relative;overflow:hidden}.promo:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff0b;border-radius:50%;right:8%;top:-100px;box-shadow:0 0 0 22px #ffffff05,0 0 0 44px #ffffff03}.promoIcon{height:43px;width:43px;flex:none;border-radius:12px;display:grid;place-items:center;background:#ffb94d1b;color:#ffc66d;font-size:21px}.promo strong{font-size:13px}.promo p{margin:4px 0 0;color:#9eacc1;font-size:11px}.promoTag{margin-left:auto;z-index:1;border:1px solid #ffc66d66;color:#ffd18a;border-radius:6px;padding:6px 9px;font-size:9px;font-weight:900;letter-spacing:1px;white-space:nowrap}
+.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 15px}.sectionHead h2{font-size:21px;letter-spacing:-.6px;margin:0}.sectionHead p{font-size:11px;color:#8392aa;margin:5px 0 0}.viewall{color:#ff7586;font-size:11px;font-weight:850;text-decoration:none}
+.gameGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gameCard{position:relative;min-height:185px;border:1px solid #2a3951;border-radius:13px;overflow:hidden;background:#111a29;cursor:pointer;transition:.22s transform,.22s border-color,.22s box-shadow}.gameCard:hover{transform:translateY(-3px);border-color:#61799c;box-shadow:0 13px 30px #0005}.gameCard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78;transition:.3s}.gameCard:hover img{transform:scale(1.035);opacity:.9}.gameCard:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080d18 0%,#080d18d9 23%,#080d1833 75%,#080d1810 100%)}.gameInfo{position:absolute;z-index:1;left:17px;right:17px;bottom:15px}.gameInfo small{font-size:9px;letter-spacing:1.4px;color:#ff8997;font-weight:900}.gameInfo h3{font-size:19px;letter-spacing:-.4px;margin:5px 0 4px}.gameInfo p{font-size:10px;color:#aab8cb;margin:0}.arrow{position:absolute;right:15px;bottom:17px;z-index:2;border:1px solid #ffffff3a;background:#ffffff12;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.emptyNote{margin-top:14px;padding:12px 14px;border:1px dashed #35445c;border-radius:10px;color:#8998ae;font-size:11px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:34px 0}.trustItem{border:1px solid #26354b;background:#0e1725;border-radius:11px;padding:15px}.trustItem b{display:block;font-size:12px;margin:0 0 5px}.trustItem span{font-size:10px;color:#8d9cb2;line-height:1.5}
+footer{border-top:1px solid #243147;margin-top:42px;padding:23px 0 0;display:flex;justify-content:space-between;gap:15px;color:#78879e;font-size:10px}.footBrand{color:#e6edfb;font-weight:900;font-size:12px}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(4,7,14,.96);display:flex;align-items:center;justify-content:center;padding:22px;transition:opacity .45s,visibility .45s}.overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash{width:min(760px,100%);min-height:440px;position:relative;overflow:hidden;border:1px solid #4a4560;border-radius:20px;background:linear-gradient(120deg,#101725,#1b1a31 65%,#311a2d);box-shadow:0 30px 100px #000b;display:flex;align-items:end}
+.splashPhoto{position:absolute;inset:0;background:linear-gradient(90deg,#090f1deF 0%,#090f1dbb 48%,#090f1d30 100%),url('./spiderman.jpg') center/cover no-repeat}
+.splashPhoto:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080c16 0%,transparent 55%),linear-gradient(90deg,transparent,#a52e5a22)}
+.splashContent{position:relative;z-index:1;padding:34px;width:100%}.beta{font-size:10px;letter-spacing:2px;color:#ff8292;font-weight:950}.splash h2{font-size:clamp(36px,7vw,62px);letter-spacing:-2px;line-height:.95;margin:12px 0}.splash h2 span{color:#ff4d66}.splash p{font-size:12px;line-height:1.7;color:#b7c2d3;max-width:440px}.splashActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}.hint{font-size:10px;color:#8d9bb0}
+.modal{position:fixed;inset:0;z-index:40;background:#03060bc9;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalBox{width:min(490px,100%);border:1px solid #34435c;background:#111a29;border-radius:15px;padding:23px;box-shadow:0 25px 80px #0009}.modalTop{display:flex;justify-content:space-between;align-items:center}.modalTop h3{margin:0;font-size:20px}.close{background:#202d40;border:0;color:white;border-radius:8px;width:32px;height:32px}.soon{margin-top:17px;border:1px dashed #43516a;border-radius:10px;padding:22px;text-align:center;color:#aab8cc}.soon strong{display:block;color:#fff;margin-bottom:7px}.soon p{font-size:11px;line-height:1.6;margin:0}
+@media(max-width:680px){.nav{padding:10px 13px;gap:10px}.brand{font-size:16px}.brandmark{width:32px;height:32px}.navlinks{display:none}.search{max-width:none}.search input{padding-top:9px;padding-bottom:9px}.menuBtn{display:block}main{padding:16px 13px 45px}.hero{min-height:340px}.heroContent{padding:29px 23px}..hero:before{background:linear-gradient(90deg,rgba(8,13,24,.25),rgba(8,13,24,.08) 58%,rgba(8,13,24,.12) 100%)}}.heroart{width:65%;opacity:.0}.heroFoot{gap:11px;flex-wrap:wrap}.promo{padding:13px;gap:10px}.promoTag{font-size:8px;padding:5px 6px}.gameGrid{gap:10px}.gameCard{min-height:155px}.gameInfo{left:12px;bottom:12px}.gameInfo h3{font-size:16px}.gameInfo p{font-size:9px}.arrow{right:10px;bottom:11px;width:26px;height:26px}.trust{gap:8px}.trustItem{padding:11px}.trustItem b{font-size:10px}.trustItem span{font-size:9px}.splash{min-height:470px}.splashContent{padding:25px 20px}footer{flex-direction:column}.sectionHead h2{font-size:19px}}
+@media(max-width:390px){.gameCard{min-height:140px}.gameInfo h3{font-size:14px}.gameInfo p{max-width:85%}.promo p{font-size:10px}.promoTag{display:none}}
+
+/* Premium category drawer */
+.menuBtn{position:relative;overflow:hidden;min-width:48px;min-height:48px;transition:transform .2s,border-color .25s,box-shadow .25s}
+.menuBtn:after,.panelGame:after,.btn:after{content:"";position:absolute;top:-70%;left:-130%;width:55%;height:240%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#8ceaff66, #e5fbff99,transparent);pointer-events:none}
+.menuBtn.shine:after,.panelGame.shine:after,.btn:active:after{animation:blueSweep .75s ease}
+@keyframes blueSweep{0%{left:-130%}100%{left:170%}}
+.menuBtn[aria-expanded="true"]{border-color:#65dfff;box-shadow:0 0 0 1px #65dfff33,0 0 25px #168fd866;color:#bcefff}
+.menuShade{position:fixed;inset:0;z-index:24;background:#020711a8;backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:.28s}
+.menuShade.open{opacity:1;visibility:visible}
+.categoryPanel{position:fixed;z-index:25;top:78px;right:max(14px,calc((100vw - 1180px)/2 + 20px));width:min(390px,calc(100vw - 28px));padding:19px;border-radius:17px;border:1px solid #4b6680;background:linear-gradient(145deg,#101c2c 0%,#0b1d31 55%,#111827 100%);box-shadow:0 24px 75px #000b,0 0 35px #168fd82a;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.98);transform-origin:top right;transition:opacity .25s,transform .25s,visibility .25s;overflow:hidden}
+.categoryPanel:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#f4c66f,#4edaff,#f4c66f)}
+.categoryPanel:after{content:"";position:absolute;width:210px;height:210px;right:-100px;top:90px;border-radius:50%;background:#087cba20;filter:blur(25px);pointer-events:none}
+.categoryPanel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.panelHead{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1;margin-bottom:16px}
+.panelEyebrow{font-size:9px;letter-spacing:2px;font-weight:950;color:#eac47b}
+.panelHead h2{font-size:21px;letter-spacing:-.7px;margin:5px 0 3px}
+.panelHead p{font-size:10px;color:#9baec2;margin:0}
+.panelClose{width:32px;height:32px;border-radius:9px;border:1px solid #344d65;background:#14263a;color:#d9e9f7}
+.panelGames{display:grid;gap:10px;position:relative;z-index:1}
+.panelGame{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;padding:9px;text-align:left;border-radius:12px;border:1px solid #2b4962;background:linear-gradient(110deg,#12253a,#102033 65%,#101a2a);color:#f3f8ff;transition:border-color .2s,transform .2s,box-shadow .2s}
+.panelGame:hover,.panelGame:focus-visible{outline:none;border-color:#63d9ff;transform:translateY(-2px);box-shadow:0 7px 24px #168fd82b}
+.panelArt{height:67px;width:92px;flex:none;position:relative;overflow:hidden;border-radius:8px;display:flex;flex-direction:column;justify-content:center;padding:8px 10px;border:1px solid #ffffff22}
+.mlArt{background:radial-gradient(circle at 70% 25%,#f4d48a77,transparent 33%),linear-gradient(135deg,#5b4b39,#1d4562 65%,#101b31)}
+.ffArt{background:radial-gradient(circle at 72% 25%,#68e5ff66,transparent 32%),linear-gradient(135deg,#123e5a,#1c6377 55%,#171d35)}
+.panelArt b{position:relative;z-index:1;font-size:24px;line-height:1;font-weight:1000;letter-spacing:-1px;text-shadow:0 2px 10px #0008}
+.panelArt small{position:relative;z-index:1;font-size:7px;letter-spacing:1.5px;font-weight:900;margin-top:3px;color:#f4d99f}
+.ffArt small{color:#a7edff}
+.artOrb{position:absolute;width:55px;height:55px;right:-10px;top:-16px;border-radius:50%;border:1px solid #ffffff35;box-shadow:0 0 0 8px #ffffff08,0 0 25px #70dfff44}
+.panelGameText{display:flex;flex-direction:column;gap:5px;min-width:0}
+.panelGameText strong{font-size:13px}
+.panelGameText small{font-size:9px;color:#9aadc1}
+.panelArrow{margin-left:auto;width:28px;height:28px;flex:none;border:1px solid #bd9b5b77;border-radius:50%;display:grid;place-items:center;color:#f1d18d;background:#d5a94d12}
+.panelFoot{display:flex;align-items:center;gap:7px;margin-top:15px;font-size:8px;letter-spacing:1.1px;color:#8298ae;font-weight:850}
+.liveDot{width:6px;height:6px;border-radius:50%;background:#57d7ff;box-shadow:0 0 9px #57d7ff}
+.goldLine{height:1px;flex:1;background:linear-gradient(90deg,#d9b46b66,transparent)}
+.gameCard{transition:transform .22s,border-color .22s,box-shadow .22s}
+.gameCard:active{border-color:#63d9ff;box-shadow:0 0 24px #168fd866}
+@media(max-width:680px){.categoryPanel{top:73px;right:12px}.panelArt{height:62px;width:83px}}
+.heroVideo{
+filter:brightness(.68);
+}
+
+.eyebrow{
+display:none!important;
+}
+
+.heroContent p{
+color:#fff;
+text-shadow:0 2px 8px #000;
+}
+
+.heroFoot{
+display:none!important;
+}
+
+.heroContent h1{
+text-shadow:0 3px 15px #000;
+}
+.contactScreen{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:#030711ed;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.contactScreen.show{display:flex}
+
+.contactBox{
+  position:relative;
+  width:100%;
+  max-width:430px;
+  padding:30px 22px;
+  border:1px solid #34445e;
+  border-radius:18px;
+  background:linear-gradient(145deg,#142238,#0b1220);
+  text-align:center;
+  box-shadow:0 25px 80px #000b;
+}
+
+.contactClose{
+  position:absolute;
+  right:14px;
+  top:14px;
+  background:#26364d;
+  border:0;
+  color:white;
+  border-radius:8px;
+  padding:8px 11px;
+}
+
+.contactTitle{
+  font-size:24px;
+  font-weight:950;
+  color:white;
+}
+
+.contactBox p{
+  color:#91a0b8;
+  font-size:10px;
+  letter-spacing:2px;
+  margin:10px 0 25px;
+}
+
+.contactOptions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.contactOption{
+  min-width:0;
+  padding:20px 8px;
+  border:1px solid #ffffff25;
+  border-radius:13px;
+  text-decoration:none;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+}
+
+.facebook{background:#1877f222}
+.whatsapp{background:#168a5022}
+
+.contactLogo{
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:#ffffff15;
+  font-size:29px;
+  font-weight:950;
+}
+.contactLogo svg{
+  display:block;
+  flex-shrink:0;
+}
+.contactOption small{
+  font-size:9px;
+  color:#aabbd0;
+}
+
+.contactFooter{
+  margin-top:24px;
+  color:#71839d;
+  font-size:9px;
+  letter-spacing:1px;
+}
+.splashPhoto{
+  background-image:url('./splash-banner.jpg');
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+.beta{
+  transform:translateY(-120px);
+ 
+  
+  
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header><nav class="nav">
+ 
+<a class="brand" href="javascript:void(0)" aria-label="IHWANxySHOP" onclick="openProfile()">
+  <span class="brandmark">
+    <img src="./logo.png" alt="IX">
+  </span>
+  <span>IHWANxy<span>SHOP</span></span>
+</a>
+ <div class="navlinks"><a href="#home">HOME</a><a href="#games">GAME STORE</a><a href="#info">INFO</a></div>
+ <label class="search"><input id="searchInput" type="search" placeholder="Cari game..." autocomplete="off"></label>
+ <button class="menuBtn" id="menuBtn" aria-label="Buka menu">☰</button>
+</nav></header>
+<div class="menuShade" id="menuShade"></div>
+<section class="categoryPanel" id="categoryPanel" aria-hidden="true">
+ <div class="panelHead"><div><span class="panelEyebrow">QUICK ACCESS</span><h2>Game Categories</h2><p>Pilih game untuk membuka katalognya.</p></div><button class="panelClose" id="panelClose" aria-label="Tutup menu">✕</button></div>
+ <div class="panelGames">
+  <button class="panelGame" data-category="Mobile Legends">
+   <span class="panelArt mlArt"><span class="artOrb"></span><b>ML</b><small>MOBA</small></span>
+   <span class="panelGameText"><strong>Mobile Legends</strong><small>Explore account catalog</small></span><span class="panelArrow">↗</span>
+  </button>
+  <button class="panelGame" data-category="Free Fire">
+   <span class="panelArt ffArt"><span class="artOrb"></span><b>FF</b><small>BATTLE ROYALE</small></span>
+   <span class="panelGameText"><strong>Free Fire</strong><small>Explore account catalog</small></span><span class="panelArrow">↗</span>
+  </button>
+ </div>
+ <div class="panelFoot"><span class="liveDot"></span> IHWANxySHOP · BETA CATEGORY MENU <span class="goldLine"></span></div>
+</section>
+<main id="home">
+ <section class="hero">
+     <video class="heroVideo" autoplay muted loop playsinline>
+  <source src="./banner.mp4" type="video/mp4">
+</video>
+  <div class="heroart"></div>
+  <div class="heroContent">
+   <div class="eyebrow"><i class="dot"></i> DIGITAL GAME MARKETPLACE</div>
+   <h1>
+<span style="display:inline-block;transform:translateX(-20px)">LEVEL UP</span><br>
+YOUR <em>GAME.</em>
+</h1>   <p>Temukan akun game pilihan dan jelajahi katalog IHWANxySHOP. Pilih game favoritmu untuk melihat informasi ketersediaan.</p>
+   <div class="actions"><button class="btn primary" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">EXPLORE GAMES ↗</button><button class="btn secondary" onclick="openInfo()">CONTACT ADMIN</button></div>
+   <div class="heroFoot"><span><b>01</b> GAME CATALOG</span><span><b>02</b> SIMPLE BROWSING</span><span><b>03</b> DIRECT CONTACT</span></div>
+  </div>
+ </section>
+ <section class="promo"><div class="promoIcon">✦</div><div><strong>WELCOME TO THE NEXT LEVEL</strong><p>IHWANxySHOP sedang dalam tahap pengembangan. Katalog akan diperbarui bertahap.</p></div><span class="promoTag">BETA ACCESS</span></section>
+ <section id="games">
+  <div class="sectionHead"><div><h2>Explore Game</h2><p>Pilih kategori untuk melihat katalog akun.</p></div><a class="viewall" href="#games">ALL CATEGORIES ↗</a></div>
+  <div class="gameGrid" id="gameGrid">
+   <article class="gameCard" data-game="mobile legends mlbb"><img src="./mlbb.jpg" alt="Mobile Legends artwork"><div class="gameInfo"><small>MOBILE MOBA</small><h3>Mobile Legends</h3><p>Account collection · Coming soon</p></div><span class="arrow">↗</span></article>
+   <article class="gameCard" data-game="free fire ff"><img src="./freefire.jpg" alt="Free Fire artwork"><div class="gameInfo"><small>BATTLE ROYALE</small><h3>Free Fire</h3><p>Account collection · Coming soon</p></div><span class="arrow">↗</span></article>
+  </div>
+  <div class="emptyNote" id="noResults" hidden>Game tidak ditemukan. Coba kata kunci lain.</div>
+ </section>
+ <section class="trust" id="info">
+  <div class="trustItem"><b>✦ Curated Catalog</b><span>Kategori game disusun agar mudah dijelajahi.</span></div>
+  <div class="trustItem"><b>◈ Clear Information</b><span>Status katalog ditampilkan secara terbuka.</span></div>
+  <div class="trustItem"><b>↗ Direct Contact</b><span>Informasi transaksi akan diarahkan melalui kontak resmi toko.</span></div>
+ </section>
+ <footer><div><div class="footBrand">IHWANxySHOP</div><div style="margin-top:6px">Your game. Your next level.</div></div><div>© 2027 IHWANxySHOP · BETA DEVELOPMENT</div></footer>
+</main>
+<div class="overlay" id="splash"> <div class="splash"> <div class="splashPhoto"></div> <div class="splashContent"> <div class="beta">● SYSTEM NOTICE / BETA VERSION</div> <div class="splashEyebrow" style="font-family:Arial,sans-serif;font-weight:900;letter-spacing:2px;transform:translateY(-110px);">
+~UPGRADE`AKUNMU•DI°SINI~
+</div> <h2 style="margin:35px 0;font-size:25px;line-height:1.2;">
+<span style="position:relative;top:38px;font-family:Arial,sans-serif;font-size:15px;font-weight:900;letter-spacing:2px;color:#e5f6ff;text-shadow:0 0 5px #62d9ff,0 0 12px #167bba,0 2px 2px #fff;">
+IHWANxyS
+</span>
+</h2><p>YOUR GAME. YOUR COLLECTION. YOUR LEGACY.</p> <div class="splashNotice"> <strong>⚠ SYSTEM INFORMATION</strong> <span> Website masih dalam tahap pengembangan. Beberapa fitur dan katalog mungkin belum tersedia. Terima kasih telah menjadi bagian dari perjalanan IHWANxySTORE. </span> </div> <div class="splashActions"> <button class="btn primary" id="enterBtn"> LANJUTKAN → </button> <span class="hint">DEVELOPMENT BUILD · 2027</span> </div> </div> </div> </div> <div class="modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalBox"><div class="modalTop"><h3 id="modalTitle">Game Catalog</h3><button class="close" id="closeModal" aria-label="Tutup">✕</button></div><div class="soon"><strong>CATALOG COMING SOON</strong><p>Daftar akun untuk game ini belum ditambahkan. Katalog akan muncul setelah stok dan informasi akun tersedia.</p></div></div></div>
+<script>
+const splash=document.getElementById('splash');
+document.getElementById('enterBtn').addEventListener('click',()=>{
+ splash.classList.add('hidden');
+ try{const C=window.AudioContext||window.webkitAudioContext;if(C){const ctx=new C();[0,.19,.38].forEach((t,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=[660,790,990][i];g.gain.setValueAtTime(.0001,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.07,ctx.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+.12);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.13)});setTimeout(()=>ctx.close(),900)}}catch(e){}
+});
+const modal=document.getElementById('gameModal');
+function showGame(name){document.getElementById('modalTitle').textContent=name;modal.classList.add('show')}
+document.querySelectorAll('.gameCard').forEach(card=>card.addEventListener('click',()=>showGame(card.querySelector('h3').textContent)));
+document.getElementById('closeModal').addEventListener('click',()=>modal.classList.remove('show'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('show')}});
+function openInfo(){
+  document.getElementById('contactScreen').classList.add('show');
+}
+function closeContact(){
+  document.getElementById('contactScreen').classList.remove('show');
+}const search=document.getElementById('searchInput'),cards=[...document.querySelectorAll('.gameCard')],noResults=document.getElementById('noResults');
+search.addEventListener('input',()=>{let shown=0;const q=search.value.trim().toLowerCase();cards.forEach(c=>{const ok=c.dataset.game.includes(q);c.style.display=ok?'':'none';if(ok)shown++});noResults.hidden=shown!==0});
+const menuBtn=document.getElementById('menuBtn'),categoryPanel=document.getElementById('categoryPanel'),menuShade=document.getElementById('menuShade');
+function toggleCategoryMenu(force){const open=typeof force==='boolean'?force:!categoryPanel.classList.contains('open');categoryPanel.classList.toggle('open',open);menuShade.classList.toggle('open',open);categoryPanel.setAttribute('aria-hidden',String(!open));menuBtn.setAttribute('aria-expanded',String(open));menuBtn.classList.remove('shine');void menuBtn.offsetWidth;menuBtn.classList.add('shine');}
+menuBtn.setAttribute('aria-expanded','false');
+menuBtn.addEventListener('click',()=>toggleCategoryMenu());
+document.getElementById('panelClose').addEventListener('click',()=>toggleCategoryMenu(false));
+menuShade.addEventListener('click',()=>toggleCategoryMenu(false));
+document.querySelectorAll('.panelGame').forEach(btn=>btn.addEventListener('click',()=>{const name=btn.dataset.category;toggleCategoryMenu(false);showGame(name)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleCategoryMenu(false)});
+
+function openProfile(){
+  document.getElementById('profileScreen').classList.add('show');
+}
+
+function closeProfile(){
+  document.getElementById('profileScreen').classList.remove('show');
+}
+
+</script>
+<div id="contactScreen" class="contactScreen">
+  <div class="contactBox">
+    <button class="contactClose" onclick="closeContact()">✕</button>
+
+    <div class="contactTitle">CONTACT ADMIN</div>
+    <p>HUBUNGI KAMI MELALUI</p>
+
+    <div class="contactOptions">
+      <a class="contactOption facebook" href="javascript:void(0)">
+        <span class="contactLogo">f</span>
+        <strong>FACEBOOK</strong>
+        <small>COMING SOON</small>
+      </a>
+
+      <a class="contactOption whatsapp"
+         href="https://wa.me/628377388951"
+         target="_blank">
+        <span class="contactLogo">
+  <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#25D366" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7A8.5 8.5 0 1 1 20.5 11.5Z"/>
+    <path d="M9 8.5c.3-.6.6-.6 1-.6.2 0 .4 0 .6.5l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.6 1 1.5 1.8 2.5 2.3.3.1.5.1.7-.1l.8-1c.2-.2.4-.3.7-.2l1.8.9c.3.1.4.3.4.5 0 .4-.2 1.1-.6 1.5-.4.4-1.1.7-1.8.7-1 0-2.5-.5-4.1-1.9-1.7-1.5-2.7-3.3-2.8-4.5-.1-.7.2-1.5.7-2Z"/>
+  </svg>
+</span>        <strong>WHATSAPP</strong>
+        <small>CHAT ADMIN ↗</small>
+      </a>
+    </div>
+
+    <div class="contactFooter">IHWANxySHOP • CUSTOMER SERVICE</div>
+  </div>
+</div>
+
+<!-- IHWANxySTORE PROFILE SCREEN -->
+<div id="profileScreen" class="profileScreen"
+     onclick="if(event.target===this)closeProfile()">
+
+  <div class="profileBox">
+
+    <button class="profileClose" onclick="closeProfile()">✕</button>
+
+    <div class="profileBanner"></div>
+
+    <div class="profileContent">
+
+      <div class="profileEyebrow">WELCOME TO</div>
+
+      <div class="profileHeading">LAYANAN IHWANxySTORE</div>
+
+      <div class="profileDescription">
+        Temukan akun game impianmu di sini!
+
+        <br><br>
+
+        IHWANxySTORE menyediakan berbagai pilihan akun game
+        dari beragam genre dan judul populer. Mulai dari akun
+        pemula hingga akun dengan koleksi karakter, skin,
+        item langka, dan progres permainan yang menarik.
+      </div>
+
+      <div class="profileGames">
+        <span class="profileGame">MOBILE LEGENDS</span>
+        <span class="profileGame">FREE FIRE</span>
+        <span class="profileGame">PUBG MOBILE</span>
+        <span class="profileGame">HONOR OF KINGS</span>
+        <span class="profileGame">OTHER GAMES</span>
+      </div>
+
+      <div class="profileInfo">
+        <strong>KENAPA IHWANxySTORE?</strong>
+        <p>
+          Kami menyediakan informasi akun untuk membantu
+          calon pembeli mengenal koleksi yang tersedia.
+          Kamu juga bisa berkonsultasi sebelum melakukan
+          transaksi dan menghubungi admin untuk mendapatkan
+          informasi lebih lanjut.
+        </p>
+      </div>
+
+      <div class="profileInfo">
+        <strong>OUR COMMITMENT</strong>
+        <p>
+          Mengutamakan informasi yang jelas, komunikasi
+          dengan pelanggan, serta pelayanan yang ramah
+          selama proses konsultasi.
+        </p>
+      </div>
+
+      <div class="profileTagline">
+        PLAY MORE. COLLECT MORE.
+      </div>
+
+      <div class="profileFooter">
+        YOUR GAME • YOUR COLLECTION • YOUR CHOICE
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- IHWANxySTORE PROFILE SCREEN -->
+<div id="profileScreen" class="profileScreen"
+     onclick="if(event.target===this)closeProfile()">
+
+  <div class="profileBox">
+
+    <button class="profileClose" onclick="closeProfile()">✕</button>
+
+    <div class="profileBanner"></div>
+
+    <div class="profileContent">
+
+      <div class="profileEyebrow">WELCOME TO</div>
+
+      <div class="profileHeading">LAYANAN IHWANxySTORE</div>
+
+      <div class="profileDescription">
+        Temukan akun game impianmu di sini!
+
+        <br><br>
+
+        IHWANxySTORE menyediakan berbagai pilihan akun game
+        dari beragam genre dan judul populer. Mulai dari akun
+        pemula hingga akun dengan koleksi karakter, skin,
+        item langka, dan progres permainan yang menarik.
+      </div>
+
+      <div class="profileGames">
+        <span class="profileGame">MOBILE LEGENDS</span>
+        <span class="profileGame">FREE FIRE</span>
+        <span class="profileGame">PUBG MOBILE</span>
+        <span class="profileGame">HONOR OF KINGS</span>
+        <span class="profileGame">OTHER GAMES</span>
+      </div>
+
+      <div class="profileInfo">
+        <strong>KENAPA IHWANxySTORE?</strong>
+        <p>
+          Kami menyediakan informasi akun untuk membantu
+          calon pembeli mengenal koleksi yang tersedia.
+          Kamu juga bisa berkonsultasi sebelum melakukan
+          transaksi dan menghubungi admin untuk mendapatkan
+          informasi lebih lanjut.
+        </p>
+      </div>
+
+      <div class="profileInfo">
+        <strong>OUR COMMITMENT</strong>
+        <p>
+          Mengutamakan informasi yang jelas, komunikasi
+          dengan pelanggan, serta pelayanan yang ramah
+          selama proses konsultasi.
+        </p>
+      </div>
+
+      <div class="profileTagline">
+        PLAY MORE. COLLECT MORE.
+      </div>
+
+      <div class="profileFooter">
+        YOUR GAME • YOUR COLLECTION • YOUR CHOICE
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
